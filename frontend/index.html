@@ -1,0 +1,3737 @@
+<!DOCTYPE html>
+
+ 
+
+<html lang="az">
+
+ 
+
+<head>
+
+ 
+
+    <meta charset="UTF-8">
+
+ 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ 
+
+    <title>News Analyzer</title>
+
+ 
+
+ 
+
+ 
+
+    <style>
+
+ 
+
+        * {
+
+ 
+
+            box-sizing: border-box;
+
+ 
+
+            margin: 0;
+
+ 
+
+            padding: 0;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        body {
+
+ 
+
+            font-family: Arial, sans-serif;
+
+ 
+
+            background-color: #171717;
+
+ 
+
+            color: #ffffff;
+
+ 
+
+            min-height: 100vh;
+
+ 
+
+            display: flex;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .sidebar {
+
+ 
+
+            width: 240px;
+
+ 
+
+            flex-shrink: 0;
+
+ 
+
+            background-color: #202020;
+
+ 
+
+            border-right: 1px solid #333333;
+
+ 
+
+            padding: 24px 16px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .logo {
+
+ 
+
+            color: #ff7a1a;
+
+ 
+
+            font-size: 21px;
+
+ 
+
+            font-weight: bold;
+
+ 
+
+            margin-bottom: 35px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .menu-item {
+
+ 
+
+            display: block;
+
+ 
+
+            color: #cccccc;
+
+ 
+
+            text-decoration: none;
+
+ 
+
+            padding: 13px;
+
+ 
+
+            margin-bottom: 8px;
+
+ 
+
+            border-radius: 10px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .menu-item.active,
+
+ 
+
+        .menu-item:hover {
+
+ 
+
+            background-color: #382719;
+
+ 
+
+            color: #ff9a4a;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .main {
+
+ 
+
+            flex: 1;
+
+ 
+
+            min-width: 0;
+
+ 
+
+            display: flex;
+
+ 
+
+            flex-direction: column;
+
+ 
+
+            align-items: center;
+
+ 
+
+            padding: 40px 24px 130px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .welcome {
+
+ 
+
+            text-align: center;
+
+ 
+
+            margin-top: 60px;
+
+ 
+
+            margin-bottom: 35px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .welcome h1 {
+
+ 
+
+            font-size: 38px;
+
+ 
+
+            margin-bottom: 14px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .welcome h1 span {
+
+ 
+
+            color: #ff7a1a;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .welcome p {
+
+ 
+
+            color: #aaaaaa;
+
+ 
+
+            line-height: 1.6;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-section,
+
+ 
+
+        #articleDetail,
+
+ 
+
+        #messages {
+
+ 
+
+            width: 100%;
+
+ 
+
+            max-width: 900px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-section {
+
+ 
+
+            margin-bottom: 30px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-section h2 {
+
+ 
+
+            margin-bottom: 16px;
+
+ 
+
+            color: #ff9a4a;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-card {
+
+ 
+
+            background-color: #242424;
+
+ 
+
+            border: 1px solid #414141;
+
+ 
+
+            border-radius: 12px;
+
+ 
+
+            padding: 16px;
+
+ 
+
+            margin-bottom: 12px;
+
+ 
+
+            cursor: pointer;
+
+ 
+
+            transition: border-color 0.2s;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-card:hover {
+
+ 
+
+            border-color: #ff7a1a;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-card img {
+
+ 
+
+            width: 100%;
+
+ 
+
+            max-height: 260px;
+
+ 
+
+            object-fit: cover;
+
+ 
+
+            border-radius: 9px;
+
+ 
+
+            margin-bottom: 14px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-card h3 {
+
+ 
+
+            color: #ffffff;
+
+ 
+
+            font-size: 18px;
+
+ 
+
+            margin-bottom: 10px;
+
+ 
+
+            line-height: 1.4;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .news-card p {
+
+ 
+
+            color: #aaaaaa;
+
+ 
+
+            font-size: 14px;
+
+ 
+
+            margin-bottom: 8px;
+
+ 
+
+            line-height: 1.5;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .load-more {
+
+ 
+
+            display: block;
+
+ 
+
+            margin: 22px auto;
+
+ 
+
+            padding: 12px 24px;
+
+ 
+
+            background-color: #ff7a1a;
+
+ 
+
+            color: #171717;
+
+ 
+
+            border: none;
+
+ 
+
+            border-radius: 10px;
+
+ 
+
+            font-size: 15px;
+
+ 
+
+            font-weight: bold;
+
+ 
+
+            cursor: pointer;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .load-more:hover {
+
+ 
+
+            background-color: #ff9847;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .load-more:disabled {
+
+ 
+
+            opacity: 0.6;
+
+ 
+
+            cursor: wait;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .back-button {
+
+ 
+
+            background-color: #333333;
+
+ 
+
+            color: white;
+
+ 
+
+            border: none;
+
+ 
+
+            padding: 11px 18px;
+
+ 
+
+            border-radius: 9px;
+
+ 
+
+            cursor: pointer;
+
+ 
+
+            margin-bottom: 22px;
+
+ 
+
+            font-size: 14px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .back-button:hover {
+
+ 
+
+            background-color: #484848;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .article-content {
+
+ 
+
+            background-color: #242424;
+
+ 
+
+            border: 1px solid #414141;
+
+ 
+
+            border-radius: 14px;
+
+ 
+
+            padding: 24px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .article-content h1 {
+
+ 
+
+            font-size: 27px;
+
+ 
+
+            line-height: 1.4;
+
+ 
+
+            margin-bottom: 16px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .article-meta {
+
+ 
+
+            color: #aaaaaa;
+
+ 
+
+            font-size: 14px;
+
+ 
+
+            margin-bottom: 20px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .article-image {
+
+ 
+
+            width: 100%;
+
+ 
+
+            max-height: 450px;
+
+ 
+
+            object-fit: contain;
+
+ 
+
+            border-radius: 10px;
+
+ 
+
+            margin-bottom: 24px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .article-body {
+
+ 
+
+            color: #dddddd;
+
+ 
+
+            font-size: 16px;
+
+ 
+
+            line-height: 1.9;
+
+ 
+
+            white-space: pre-wrap;
+
+ 
+
+            overflow-wrap: anywhere;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        #messages {
+
+ 
+
+            margin-bottom: 110px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .message {
+
+ 
+
+            background-color: #242424;
+
+ 
+
+            border: 1px solid #414141;
+
+ 
+
+            border-radius: 12px;
+
+ 
+
+            padding: 14px;
+
+ 
+
+            margin-bottom: 10px;
+
+ 
+
+            line-height: 1.5;
+
+ 
+
+            overflow-wrap: anywhere;
+
+ 
+
+            white-space: pre-wrap;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .user-message {
+
+ 
+
+            border-color: #70401f;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .result-heading {
+
+ 
+
+            color: #ff9a4a;
+
+ 
+
+            font-weight: bold;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .chat-dock {
+
+ 
+
+            position: fixed;
+
+ 
+
+            left: 240px;
+
+ 
+
+            right: 0;
+
+ 
+
+            bottom: 0;
+
+ 
+
+            z-index: 100;
+
+ 
+
+            display: flex;
+
+ 
+
+            justify-content: center;
+
+ 
+
+            padding: 16px 24px;
+
+ 
+
+            background: linear-gradient(
+
+ 
+
+                to top,
+
+ 
+
+                #171717 75%,
+
+ 
+
+                rgba(23, 23, 23, 0)
+
+ 
+
+            );
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .chat-box {
+
+ 
+
+            display: flex;
+
+ 
+
+            gap: 12px;
+
+ 
+
+            width: 100%;
+
+ 
+
+            max-width: 900px;
+
+ 
+
+            padding: 12px;
+
+ 
+
+            background-color: #242424;
+
+ 
+
+            border: 1px solid #414141;
+
+ 
+
+            border-radius: 16px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .chat-box input {
+
+ 
+
+            flex: 1;
+
+ 
+
+            min-width: 0;
+
+ 
+
+            background: transparent;
+
+ 
+
+            border: none;
+
+ 
+
+            outline: none;
+
+ 
+
+            color: #ffffff;
+
+ 
+
+            font-size: 16px;
+
+ 
+
+            padding: 10px;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .chat-box input::placeholder {
+
+ 
+
+            color: #888888;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .chat-box button {
+
+ 
+
+            background-color: #ff7a1a;
+
+ 
+
+            color: #171717;
+
+ 
+
+            border: none;
+
+ 
+
+            border-radius: 12px;
+
+ 
+
+            padding: 12px 18px;
+
+ 
+
+            font-size: 15px;
+
+ 
+
+            font-weight: bold;
+
+ 
+
+            cursor: pointer;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .chat-box button:hover {
+
+ 
+
+            background-color: #ff9847;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .chat-box button:disabled {
+
+ 
+
+            opacity: 0.6;
+
+ 
+
+            cursor: wait;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        .note {
+
+ 
+
+            color: #777777;
+
+ 
+
+            font-size: 12px;
+
+ 
+
+            margin-top: 14px;
+
+ 
+
+            text-align: center;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        [hidden] {
+
+ 
+
+            display: none !important;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        @media (max-width: 650px) {
+
+ 
+
+            .sidebar {
+
+ 
+
+                display: none;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .main {
+
+ 
+
+                padding: 24px 16px 130px;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .welcome {
+
+ 
+
+                margin-top: 40px;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .welcome h1 {
+
+ 
+
+                font-size: 30px;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .chat-dock {
+
+ 
+
+                left: 0;
+
+ 
+
+                right: 0;
+
+ 
+
+                padding: 12px;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .chat-box {
+
+ 
+
+                gap: 6px;
+
+ 
+
+                padding: 8px;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .chat-box button {
+
+ 
+
+                padding: 10px 12px;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .article-content {
+
+ 
+
+                padding: 16px;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            .article-content h1 {
+
+ 
+
+                font-size: 22px;
+
+ 
+
+            }
+
+ 
+
+        }
+
+ 
+
+    </style>
+
+ 
+
+</head>
+
+ 
+
+ 
+
+ 
+
+<body>
+
+ 
+
+ 
+
+ 
+
+    <aside class="sidebar">
+
+ 
+
+        <div class="logo">🟠 News Analyzer</div>
+
+ 
+
+ 
+
+ 
+
+        <a href="#" class="menu-item active" id="homeLink">
+
+ 
+
+            ＋ New Chat
+
+ 
+
+        </a>
+
+ 
+
+    </aside>
+
+ 
+
+ 
+
+ 
+
+    <main class="main">
+
+ 
+
+ 
+
+ 
+
+        <div class="welcome" id="welcome">
+
+ 
+
+            <h1>News, <span>understood.</span></h1>
+
+ 
+
+ 
+
+ 
+
+            <p>
+
+ 
+
+                Xəbərləri araşdır, suallarını ver və
+
+ 
+
+                <br>
+
+ 
+
+                süni intellektlə yeni məlumatlar kəşf et.
+
+ 
+
+            </p>
+
+ 
+
+        </div>
+
+ 
+
+ 
+
+ 
+
+        <section class="news-section" id="newsSection">
+
+ 
+
+            <h2 id="newsHeading">Son xəbərlər</h2>
+
+ 
+
+ 
+
+ 
+
+            <div id="newsList">
+
+ 
+
+                Xəbərlər yüklənir...
+
+ 
+
+            </div>
+
+ 
+
+ 
+
+ 
+
+            <button
+
+ 
+
+                class="load-more"
+
+ 
+
+                id="loadMoreButton"
+
+ 
+
+                hidden
+
+ 
+
+            >
+
+ 
+
+                Daha çox xəbər göstər ↓
+
+ 
+
+            </button>
+
+ 
+
+        </section>
+
+ 
+
+ 
+
+ 
+
+        <section id="articleDetail" hidden>
+
+ 
+
+            <button class="back-button" id="backButton">
+
+ 
+
+                ← Xəbərlərə qayıt
+
+ 
+
+            </button>
+
+ 
+
+ 
+
+ 
+
+            <div class="article-content">
+
+ 
+
+                <h1 id="articleTitle"></h1>
+
+ 
+
+ 
+
+ 
+
+                <div class="article-meta" id="articleMeta"></div>
+
+ 
+
+ 
+
+ 
+
+                <img
+
+ 
+
+                    id="articleImage"
+
+ 
+
+                    class="article-image"
+
+ 
+
+                    alt="Xəbər şəkli"
+
+ 
+
+                    hidden
+
+ 
+
+                >
+
+ 
+
+ 
+
+ 
+
+                <div class="article-body" id="articleBody"></div>
+
+ 
+
+            </div>
+
+ 
+
+        </section>
+
+ 
+
+ 
+
+ 
+
+        <div id="messages"></div>
+
+ 
+
+ 
+
+ 
+
+        <p class="note">
+
+ 
+
+            News Analyzer — AI əsaslı xəbər analiz sistemi
+
+ 
+
+        </p>
+
+ 
+
+ 
+
+ 
+
+    </main>
+
+ 
+
+ 
+
+ 
+
+    <div class="chat-dock">
+
+ 
+
+        <form class="chat-box" id="chatForm">
+
+ 
+
+ 
+
+ 
+
+            <input
+
+ 
+
+                type="text"
+
+ 
+
+                id="question"
+
+ 
+
+                placeholder="Xəbərlər haqqında sualını yaz..."
+
+ 
+
+                autocomplete="off"
+
+ 
+
+            >
+
+ 
+
+ 
+
+ 
+
+            <button type="submit" id="sendButton">
+
+ 
+
+                Göndər ↑
+
+ 
+
+            </button>
+
+ 
+
+ 
+
+ 
+
+        </form>
+
+ 
+
+    </div>
+
+ 
+
+ 
+
+ 
+
+    <script>
+
+ 
+
+        const form = document.getElementById("chatForm");
+
+ 
+
+        const questionInput = document.getElementById("question");
+
+ 
+
+        const messages = document.getElementById("messages");
+
+ 
+
+        const sendButton = document.getElementById("sendButton");
+
+ 
+
+ 
+
+ 
+
+        const newsList = document.getElementById("newsList");
+
+ 
+
+        const newsHeading = document.getElementById("newsHeading");
+
+ 
+
+        const loadMoreButton = document.getElementById("loadMoreButton");
+
+ 
+
+ 
+
+ 
+
+        const welcome = document.getElementById("welcome");
+
+ 
+
+        const newsSection = document.getElementById("newsSection");
+
+ 
+
+        const articleDetail = document.getElementById("articleDetail");
+
+ 
+        const chatDock = document.querySelector(".chat-dock");
+ 
+
+ 
+
+        const articleTitle = document.getElementById("articleTitle");
+
+ 
+
+        const articleMeta = document.getElementById("articleMeta");
+
+ 
+
+        const articleImage = document.getElementById("articleImage");
+
+ 
+
+        const articleBody = document.getElementById("articleBody");
+
+ 
+
+ 
+
+ 
+
+        const backButton = document.getElementById("backButton");
+
+ 
+
+        const homeLink = document.getElementById("homeLink");
+
+ 
+
+ 
+
+ 
+
+        let allNews = [];
+
+ 
+
+        let visibleNewsCount = 5;
+
+ 
+
+        let currentView = "home";
+        chatDock.style.removeProperty("display");
+        chatDock.style.display = "flex";
+        let activeSearchController = null;
+
+ 
+
+ 
+
+ 
+
+        const NEWS_PER_PAGE = 5;
+
+ 
+
+ 
+
+ 
+
+        // Xəbər kartı yaradan ümumi funksiya
+
+ 
+
+ 
+
+ 
+
+        function createNewsCard(newsItem, showScore = false) {
+
+ 
+
+ 
+
+ 
+
+            const card = document.createElement("article");
+
+ 
+
+            card.className = "news-card";
+
+ 
+
+ 
+
+ 
+
+            if (newsItem.image_url) {
+
+ 
+
+ 
+
+ 
+
+                const image = document.createElement("img");
+
+ 
+
+ 
+
+ 
+
+                image.src = newsItem.image_url;
+
+ 
+
+                image.alt = newsItem.title || "Xəbər şəkli";
+
+ 
+
+                image.loading = "lazy";
+
+ 
+
+ 
+
+ 
+
+                image.onerror = function() {
+
+ 
+
+                    image.remove();
+
+ 
+
+                };
+
+ 
+
+ 
+
+ 
+
+                card.appendChild(image);
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            const title = document.createElement("h3");
+
+ 
+
+ 
+
+ 
+
+            title.textContent =
+
+ 
+
+                newsItem.title || "Başlıq yoxdur";
+
+ 
+
+ 
+
+ 
+
+            card.appendChild(title);
+
+ 
+
+ 
+
+ 
+
+            const source = document.createElement("p");
+
+ 
+
+ 
+
+ 
+
+            source.textContent =
+
+ 
+
+                "Mənbə: " + (newsItem.source || "Naməlum");
+
+ 
+
+ 
+
+ 
+
+            card.appendChild(source);
+
+ 
+
+ 
+
+ 
+
+            if (newsItem.published) {
+
+ 
+
+ 
+
+ 
+
+                const date = document.createElement("p");
+
+ 
+
+ 
+
+ 
+
+                date.textContent =
+
+ 
+
+                    "Tarix: " + newsItem.published;
+
+ 
+
+ 
+
+ 
+
+                card.appendChild(date);
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            if (newsItem.summary) {
+
+ 
+
+ 
+
+ 
+
+                const summary = document.createElement("p");
+
+ 
+
+ 
+
+ 
+
+                summary.textContent = newsItem.summary;
+
+ 
+
+ 
+
+ 
+
+                card.appendChild(summary);
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            if (
+
+ 
+
+                showScore &&
+
+ 
+
+                typeof newsItem.score === "number"
+
+ 
+
+            ) {
+
+ 
+
+ 
+
+ 
+
+                const score = document.createElement("p");
+
+ 
+
+ 
+
+ 
+
+                score.textContent =
+
+ 
+
+                    "Uyğunluq balı: " +
+
+ 
+
+                    (newsItem.score * 100).toFixed(1) + "%";
+
+ 
+
+ 
+
+ 
+
+                card.appendChild(score);
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            card.addEventListener("click", function() {
+
+ 
+
+                openNews(newsItem.id);
+
+ 
+
+            });
+
+ 
+
+ 
+
+ 
+
+            return card;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        // Son xəbərləri serverdən yükləyirik
+
+ 
+
+ 
+
+ 
+
+        async function loadNews() {
+
+ 
+
+ 
+
+ 
+
+            newsList.textContent = "Xəbərlər yüklənir...";
+
+ 
+
+ 
+
+ 
+
+            try {
+
+ 
+
+ 
+
+ 
+
+                const response = await fetch("/news");
+
+ 
+
+ 
+
+ 
+
+                if (!response.ok) {
+
+ 
+
+                    throw new Error(
+
+ 
+
+                        "Server xətası: " + response.status
+
+ 
+
+                    );
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                const data = await response.json();
+
+ 
+
+ 
+
+ 
+
+                if (!Array.isArray(data.news)) {
+
+ 
+
+                    throw new Error(
+
+ 
+
+                        "Serverdən düzgün xəbər məlumatı gəlmədi."
+
+ 
+
+                    );
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                allNews = data.news;
+
+ 
+
+                visibleNewsCount = NEWS_PER_PAGE;
+
+ 
+
+ 
+
+ 
+
+                if (allNews.length === 0) {
+
+ 
+
+ 
+
+ 
+
+                    newsList.textContent =
+
+ 
+
+                        "Bazadakı xəbərlər tapılmadı.";
+
+ 
+
+ 
+
+ 
+
+                    loadMoreButton.hidden = true;
+
+ 
+
+ 
+
+ 
+
+                    return;
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                renderNews();
+
+ 
+
+ 
+
+ 
+
+            } catch (error) {
+
+ 
+
+ 
+
+ 
+
+                console.error("NEWS LOAD XƏTASI:", error);
+
+ 
+
+ 
+
+ 
+
+                newsList.textContent =
+
+ 
+
+                    "Xəbərləri yükləmək mümkün olmadı. " +
+
+ 
+
+                    "Xəta: " + error.message;
+
+ 
+
+ 
+
+ 
+
+                loadMoreButton.hidden = true;
+
+ 
+
+            }
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        // Son xəbərləri göstəririk
+
+ 
+
+ 
+
+ 
+
+        function renderNews() {
+
+ 
+
+ 
+
+ 
+
+            newsList.replaceChildren();
+
+ 
+
+ 
+
+ 
+
+            const visibleNews = allNews.slice(
+
+ 
+
+                0,
+
+ 
+
+                visibleNewsCount
+
+ 
+
+            );
+
+ 
+
+ 
+
+ 
+
+            visibleNews.forEach(function(newsItem) {
+
+ 
+
+ 
+
+ 
+
+                const card = createNewsCard(newsItem);
+
+ 
+
+ 
+
+ 
+
+                newsList.appendChild(card);
+
+ 
+
+            });
+
+ 
+
+ 
+
+ 
+
+            loadMoreButton.hidden =
+
+ 
+
+                visibleNewsCount >= allNews.length;
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        // Daha çox xəbər göstəririk
+
+ 
+
+ 
+
+ 
+
+        loadMoreButton.addEventListener("click", function() {
+
+ 
+
+ 
+
+ 
+
+            visibleNewsCount += NEWS_PER_PAGE;
+
+ 
+
+ 
+
+ 
+
+            renderNews();
+
+ 
+
+        });
+
+ 
+
+ 
+
+ 
+
+        // Axtarış nəticələrini göstəririk
+
+ 
+
+ 
+
+ 
+
+        function renderSearchResults(newsItems) {
+
+ 
+
+ 
+
+ 
+
+            newsList.replaceChildren();
+
+ 
+
+ 
+
+ 
+
+            newsHeading.textContent = "Axtarış nəticələri";
+
+ 
+
+ 
+
+ 
+
+            loadMoreButton.hidden = true;
+
+ 
+
+ 
+
+ 
+
+            if (!newsItems || newsItems.length === 0) {
+
+ 
+
+ 
+
+ 
+
+                newsList.textContent =
+
+ 
+
+                    "Bu suala uyğun xəbər tapılmadı.";
+
+ 
+
+ 
+
+ 
+
+                return;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            newsItems.forEach(function(newsItem) {
+
+ 
+
+ 
+
+ 
+
+                const card = createNewsCard(
+
+ 
+
+                    newsItem,
+
+ 
+
+                    true
+
+ 
+
+                );
+
+ 
+
+ 
+
+ 
+
+                newsList.appendChild(card);
+
+ 
+
+            });
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        // Ana səhifəyə qayıdırıq
+
+ 
+
+ 
+        function showHome() {
+            currentView = "home";
+
+            chatDock.style.display = "flex";
+
+            articleDetail.hidden = true;
+            newsSection.hidden = false;
+            welcome.hidden = false;
+            messages.hidden = true;
+
+            newsHeading.textContent = "Son xəbərlər";
+
+            renderNews();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+ 
+
+        // Xəbərin tam məlumatını açırıq
+
+ 
+
+ 
+
+ 
+
+        async function openNews(newsId) {
+
+ 
+
+ 
+
+ 
+
+            currentView = "article";
+            chatDock.style.display = "none";
+
+ 
+
+ 
+
+ 
+
+            try {
+
+ 
+
+ 
+
+ 
+
+                newsSection.hidden = true;
+
+ 
+
+                welcome.hidden = true;
+
+ 
+
+                messages.hidden = true;
+
+ 
+
+                articleDetail.hidden = false;
+
+ 
+
+ 
+
+ 
+
+                articleTitle.textContent = "Xəbər yüklənir...";
+
+ 
+
+                articleMeta.textContent = "";
+
+ 
+
+                articleBody.textContent = "";
+
+ 
+
+ 
+
+ 
+
+                articleImage.hidden = true;
+
+ 
+
+                articleImage.removeAttribute("src");
+
+ 
+
+ 
+
+ 
+
+                window.scrollTo({
+
+ 
+
+                    top: 0,
+
+ 
+
+                    behavior: "smooth"
+
+ 
+
+                });
+
+ 
+
+ 
+
+ 
+
+                const response = await fetch(
+
+ 
+
+                    "/news/" + encodeURIComponent(newsId)
+
+ 
+
+                );
+
+ 
+
+ 
+
+ 
+
+                if (!response.ok) {
+
+ 
+
+                    throw new Error(
+
+ 
+
+                        "Xəbər yüklənmədi: " + response.status
+
+ 
+
+                    );
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                const news = await response.json();
+
+ 
+
+ 
+
+ 
+
+                articleTitle.textContent =
+
+ 
+
+                    news.title || "Başlıq yoxdur";
+
+ 
+
+ 
+
+ 
+
+                articleMeta.textContent =
+
+ 
+
+                    "Mənbə: " + (news.source || "Naməlum") +
+
+ 
+
+                    (
+
+ 
+
+                        news.published
+
+ 
+
+                            ? " | Tarix: " + news.published
+
+ 
+
+                            : ""
+
+ 
+
+                    );
+
+ 
+
+ 
+
+ 
+
+                if (news.image_url) {
+
+ 
+
+ 
+
+ 
+
+                    articleImage.src = news.image_url;
+
+ 
+
+                    articleImage.hidden = false;
+
+ 
+
+ 
+
+ 
+
+                    articleImage.onerror = function() {
+
+ 
+
+                        articleImage.hidden = true;
+
+ 
+
+                    };
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                articleBody.textContent =
+
+ 
+
+                    news.body || "Xəbərin tam mətni tapılmadı.";
+
+ 
+
+ 
+
+ 
+
+                history.pushState(
+
+ 
+
+                    {
+
+ 
+
+                        page: "article",
+
+ 
+
+                        newsId: newsId
+
+ 
+
+                    },
+
+ 
+
+                    "",
+
+ 
+
+                    "#news-" + newsId
+
+ 
+
+                );
+
+ 
+
+ 
+
+ 
+
+            } catch (error) {
+
+ 
+
+ 
+
+ 
+
+                console.error("OPEN NEWS XƏTASI:", error);
+
+ 
+
+ 
+
+ 
+
+                articleTitle.textContent = "Xəta baş verdi";
+
+ 
+
+ 
+
+ 
+
+                articleBody.textContent =
+
+ 
+
+                    "Xəbəri yükləmək mümkün olmadı: " +
+
+ 
+
+                    error.message;
+
+ 
+
+            }
+
+ 
+
+        }
+
+ 
+
+ 
+
+ 
+
+        // Geri düyməsi
+
+ 
+
+ 
+
+ 
+
+        backButton.addEventListener("click", function() {
+
+ 
+
+ 
+
+ 
+
+            if (history.state && history.state.page === "article") {
+
+ 
+
+                history.back();
+
+ 
+
+            } else {
+
+ 
+
+                showHome();
+
+ 
+
+            }
+
+ 
+
+        });
+
+ 
+
+ 
+
+ 
+
+        // New Chat düyməsi
+
+ 
+
+ 
+
+ 
+
+        homeLink.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+ 
+
+            if (activeSearchController) {
+
+                activeSearchController.abort();
+
+                activeSearchController = null;
+
+            }
+
+ 
+
+            messages.replaceChildren();
+
+            questionInput.value = "";
+
+            sendButton.disabled = false;
+
+            sendButton.textContent = "Göndər ↑";
+
+ 
+
+            showHome();
+
+ 
+
+            history.pushState(
+
+                { page: "home" },
+
+                "",
+
+                window.location.pathname
+
+            );
+
+ 
+
+            questionInput.focus();
+
+        });
+
+ 
+
+// Brauzerin geri və irəli düymələri
+
+ 
+
+ 
+
+ 
+
+        window.addEventListener("popstate", function(event) {
+
+ 
+
+ 
+
+ 
+
+            if (
+
+ 
+
+                event.state &&
+
+ 
+
+                event.state.page === "article"
+
+ 
+
+            ) {
+
+ 
+
+ 
+
+ 
+
+                openNews(event.state.newsId);
+
+ 
+
+ 
+
+ 
+
+            } else {
+
+ 
+
+ 
+
+ 
+
+                showHome();
+
+ 
+
+            }
+
+ 
+
+        });
+
+ 
+
+ 
+
+ 
+
+        // Sual göndərilməsi
+
+ 
+
+ 
+
+ 
+
+        form.addEventListener("submit", async function(event) {
+
+ 
+
+ 
+
+ 
+
+            event.preventDefault();
+
+ 
+
+ 
+
+ 
+
+            const question = questionInput.value.trim();
+
+ 
+
+ 
+
+ 
+
+            if (!question || sendButton.disabled) {
+
+ 
+
+                return;
+
+ 
+
+            }
+
+ 
+
+ 
+
+ 
+
+            currentView = "search";
+
+ 
+
+ 
+
+ 
+
+            articleDetail.hidden = true;
+
+ 
+
+            welcome.hidden = true;
+
+ 
+
+            newsSection.hidden = false;
+
+ 
+
+            messages.hidden = false;
+
+ 
+
+ 
+
+ 
+
+            // İstifadəçinin mesajını göstəririk
+
+ 
+
+ 
+
+ 
+
+            const userMessage = document.createElement("div");
+
+ 
+
+ 
+
+ 
+
+            userMessage.className = "message user-message";
+
+ 
+
+            userMessage.textContent = question;
+
+ 
+
+ 
+
+ 
+
+            messages.appendChild(userMessage);
+
+ 
+
+ 
+
+ 
+
+            questionInput.value = "";
+
+ 
+
+ 
+
+ 
+
+            sendButton.disabled = true;
+
+ 
+
+            sendButton.textContent = "Axtarılır...";
+
+ 
+
+            const searchController = new AbortController();
+
+            activeSearchController = searchController;
+
+ 
+
+ 
+
+ 
+
+            // Yüklənmə mesajı
+
+ 
+
+ 
+
+ 
+
+            const loadingMessage = document.createElement("div");
+
+ 
+
+ 
+
+ 
+
+            loadingMessage.className = "message";
+
+ 
+
+            loadingMessage.textContent =
+
+ 
+
+                "Hybrid Search və Reranking ilə xəbərlər axtarılır...";
+
+ 
+
+ 
+
+ 
+
+            messages.appendChild(loadingMessage);
+
+ 
+
+ 
+
+ 
+
+            newsHeading.textContent = "Axtarış nəticələri";
+
+ 
+
+            newsList.textContent = "Nəticələr yüklənir...";
+
+ 
+
+            loadMoreButton.hidden = true;
+
+ 
+
+ 
+
+ 
+
+            try {
+
+ 
+
+ 
+
+ 
+
+                // 1. /stream endpoint-i ilə uyğun xəbərləri alırıq
+
+ 
+
+ 
+
+ 
+
+                const streamResponse = await fetch("/stream", {
+
+ 
+
+ 
+
+ 
+
+                    method: "POST",
+
+ 
+
+ 
+
+ 
+
+                    headers: {
+
+ 
+
+                        "Content-Type": "application/json"
+
+ 
+
+                    },
+
+ 
+
+ 
+
+ 
+
+                    body: JSON.stringify({
+
+ 
+
+                        question: question
+
+ 
+
+                    }),
+
+                    signal: searchController.signal
+
+ 
+
+                });
+
+ 
+
+ 
+
+ 
+
+                if (!streamResponse.ok) {
+
+ 
+
+ 
+
+ 
+
+                    let errorDetail =
+
+ 
+
+                        "Server xətası: " + streamResponse.status;
+
+ 
+
+ 
+
+ 
+
+                    try {
+
+ 
+
+ 
+
+ 
+
+                        const errorData = await streamResponse.json();
+
+ 
+
+ 
+
+ 
+
+                        if (errorData.detail) {
+
+ 
+
+                            errorDetail = errorData.detail;
+
+ 
+
+                        }
+
+ 
+
+ 
+
+ 
+
+                    } catch (error) {
+
+ 
+
+                        console.error("STREAM ERROR RESPONSE:", error);
+
+ 
+
+                    }
+
+ 
+
+ 
+
+ 
+
+                    throw new Error(errorDetail);
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                if (!streamResponse.body) {
+
+ 
+
+                    throw new Error("Server stream məlumatı göndərmədi.");
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                // NDJSON axınını hissə-hissə oxuyuruq
+
+ 
+
+ 
+
+ 
+
+                const reader = streamResponse.body.getReader();
+
+ 
+
+                const decoder = new TextDecoder("utf-8");
+
+ 
+
+ 
+
+ 
+
+                let buffer = "";
+
+ 
+
+                const newsItems = [];
+
+ 
+
+ 
+
+ 
+
+                while (true) {
+
+ 
+
+ 
+
+ 
+
+                    const { value, done } = await reader.read();
+
+ 
+
+ 
+
+ 
+
+                    if (done) {
+
+ 
+
+                        break;
+
+ 
+
+                    }
+
+ 
+
+ 
+
+ 
+
+                    buffer += decoder.decode(value, {
+
+ 
+
+                        stream: true
+
+ 
+
+                    });
+
+ 
+
+ 
+
+ 
+
+                    const lines = buffer.split("\n");
+
+ 
+
+ 
+
+ 
+
+                    // Sonuncu sətir natamam ola bilər, buffer-də saxlayırıq
+
+ 
+
+ 
+
+ 
+
+                    buffer = lines.pop();
+
+ 
+
+ 
+
+ 
+
+                    for (const line of lines) {
+
+ 
+
+ 
+
+ 
+
+                        if (line.trim()) {
+
+ 
+
+                            newsItems.push(JSON.parse(line));
+
+ 
+
+                        }
+
+ 
+
+                    }
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                // Axının sonunda buffer-də qalan məlumatı da oxuyuruq
+
+ 
+
+ 
+
+ 
+
+                buffer += decoder.decode();
+
+ 
+
+ 
+
+ 
+
+                if (buffer.trim()) {
+
+ 
+
+                    newsItems.push(JSON.parse(buffer));
+
+ 
+
+                }
+
+ 
+
+ 
+
+ 
+
+                // Tapılmış xəbərləri kart şəklində göstəririk
+
+ 
+
+ 
+
+ 
+
+                renderSearchResults(newsItems);
+
+ 
+
+ 
+
+ 
+
+                // AI cavabı göstərilmir; yalnız xəbər kartları saxlanılır.
+
+                loadingMessage.textContent = "Axtarış tamamlandı.";
+
+ 
+
+} catch (error) {
+
+ 
+
+                if (error.name === "AbortError") {
+
+                    return;
+
+                }
+
+ 
+
+                console.error("AŞTARIŞ XƏTASI:", error);
+
+ 
+
+                loadingMessage.textContent =
+
+                    "Axtarış zamanı xəta baş verdi: " + error.message;
+
+ 
+
+                newsList.textContent =
+
+                    "Xəbərləri yükləmək mümkün olmadı.";
+
+ 
+
+            } finally {
+
+ 
+
+                if (activeSearchController === searchController) {
+
+                    activeSearchController = null;
+
+                    sendButton.disabled = false;
+
+                    sendButton.textContent = "Göndər ↑";
+
+                }
+
+ 
+
+            }
+
+ 
+
+        });
+
+ 
+
+ 
+
+ 
+
+        // Səhifə açılanda son xəbərləri yükləyirik
+
+ 
+
+ 
+
+ 
+
+        loadNews();
+
+ 
+
+ 
+
+ 
+
+    </script>
+
+ 
+
+ 
+
+ 
+
+</body>
+
+ 
+
+</html>

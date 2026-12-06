@@ -1,0 +1,29 @@
+[project]
+name = "fastapi-uv-project"
+version = "0.1.0"
+description = "Minimal FastAPI project managed with uv"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "apscheduler>=3.10,<4",
+    "beautifulsoup4>=4.15.0",
+    "chromadb>=1.5.9",
+    "fastapi>=0.115.0",
+    "feedparser>=6.0.14",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.2.0",
+    "trafilatura>=2.3.1",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.uv]
+package = false
