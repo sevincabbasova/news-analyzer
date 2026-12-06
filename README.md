@@ -1,10 +1,10 @@
-# News Intelligence Platform
+# News Analyzer
 
 An AI-powered news aggregation and semantic search platform built with Python and FastAPI.
 
 ## About the Project
 
-News Intelligence Platform collects news articles from multiple RSS sources, processes and stores news data, and allows users to discover relevant articles through semantic search.
+News Analyzer collects news articles from multiple RSS sources, processes and stores news data, and allows users to discover relevant articles through semantic search.
 
 The project combines backend development, data processing, database management, and AI-based information retrieval.
 
@@ -35,7 +35,7 @@ The project combines backend development, data processing, database management, 
 ## Project Structure
 
 ```text
-News-Intelligence-Platform/
+News-Analyzer/
 │
 ├── backend/
 │   ├── main.py
